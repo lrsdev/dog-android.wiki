@@ -30,15 +30,15 @@ Report Sync Logic:
 * If request object returns code 201, delete report from local database and remove image.
 
 Location/Animal Sync Logic:
-1. Get ArrayLists of updated records and deleted records from sync object.
-2. Build a hashmap of updated animals with their id as the key, the object as the value.
-3. Iterate cursor containing all local records
-3.1. Check if the current record id is in the sync objects arraylist representing deleted records, if it is, add the delete operation to a batch update operation. Add the record's local image to a filesToDelete array.
-3.2. Check if current record id is in the hashmap, if it is, create a batch update operation with the updated details. If the updated record contains a new image, download the new image and add the file to a filesCreated array, add the current image to a filesToDelete array.
-3.3. Remove the record from the hashmap.
-4. All records left in hashmap should be new records, iterate the hashmap creating a batch operation for each new record and download the image. New record images are also added to the filesCreated array.
-5. Apply batch operation to commit all changes with a single access operation. If it fails to execute, deleted all downloaded images associated with the new records. If it succeeds, delete the files attached to the old records.
-6. Close all cursors, update the last synced timestamp in the database with the timestamp provided by the remote sync object.
+* Get ArrayLists of updated records and deleted records from sync object.
+* Build a hashmap of updated animals with their id as the key, the object as the value.
+* Iterate cursor containing all local records
+** Check if the current record id is in the sync objects arraylist representing deleted records, if it is, add the delete operation to a batch update operation. Add the record's local image to a filesToDelete array.
+** Check if current record id is in the hashmap, if it is, create a batch update operation with the updated details. If the updated record contains a new image, download the new image and add the file to a filesCreated array, add the current image to a filesToDelete array.
+** Remove the record from the hashmap.
+* All records left in hashmap should be new records, iterate the hashmap creating a batch operation for each new record and download the image. New record images are also added to the filesCreated array.
+* Apply batch operation to commit all changes with a single access operation. If it fails to execute, deleted all downloaded images associated with the new records. If it succeeds, delete the files attached to the old records.
+* Close all cursors, update the last synced timestamp in the database with the timestamp provided by the remote sync object.
 
 # Assets #
 Because our application's use cases requires data to be available offline, and for optimal user experience we package a snapshot of the remote data and the map tiles database with each release. Without packaging this data with the apk, the user would need to synchronise all required remote data to the device on first run. If the user were to initially run the application in a location without network connectivity, the application would contain none of the information they seek. Furthermore, we don't envisage the location or animal images will change often, these would make up a large part of the initial synchronisation so it makes sense to package this data in the initial download.
