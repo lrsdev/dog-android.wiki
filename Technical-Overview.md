@@ -30,7 +30,7 @@ Report Sync Logic:
 4. If request object returns code 201, delete report from local database and remove image.
 
 Location/Animal Sync Logic:
--Get ArrayLists of updated records and deleted records from sync object.
+1. Get ArrayLists of updated records and deleted records from sync object.
 2. Build a hashmap of updated animals with their id as the key, the object as the value.
 3. Iterate cursor containing all local records
 3.1. Check if the current record id is in the sync objects arraylist representing deleted records, if it is, add the delete operation to a batch update operation. Add the record's local image to a filesToDelete array.
