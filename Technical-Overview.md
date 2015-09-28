@@ -45,3 +45,6 @@ Because our application's use cases requires data to be available offline, and f
 
 All the applications assets are packaged in an assets.zip, these zip files is extracted on the application's first run to the app's root directory.
 
+# Build Variants #
+The application has two gradle flavours, dev and prod. Which gives the application four build variants. devRelease, devDebug, prodRelease, prodDebug. Variants can be installed side by side. The prod variants differ from the dev variants only by which API endpoint they communicate with and the prepackaged assets. This allows us to easily test new features and change data around on the development api without affecting the production versions.
+
