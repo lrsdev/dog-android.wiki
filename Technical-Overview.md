@@ -33,9 +33,9 @@ Location/Animal Sync Logic:
 * Get ArrayLists of updated records and deleted records from sync object.
 * Build a hashmap of updated animals with their id as the key, the object as the value.
 * Iterate cursor containing all local records
-** Check if the current record id is in the sync objects arraylist representing deleted records, if it is, add the delete operation to a batch update operation. Add the record's local image to a filesToDelete array.
-** Check if current record id is in the hashmap, if it is, create a batch update operation with the updated details. If the updated record contains a new image, download the new image and add the file to a filesCreated array, add the current image to a filesToDelete array.
-** Remove the record from the hashmap.
+  * Check if the current record id is in the sync objects arraylist representing deleted records, if it is, add the delete operation to a batch update operation. Add the record's local image to a filesToDelete array.
+  * Check if current record id is in the hashmap, if it is, create a batch update operation with the updated details. If the updated record contains a new image, download the new image and add the file to a filesCreated array, add the current image to a filesToDelete array.
+  * Remove the record from the hashmap.
 * All records left in hashmap should be new records, iterate the hashmap creating a batch operation for each new record and download the image. New record images are also added to the filesCreated array.
 * Apply batch operation to commit all changes with a single access operation. If it fails to execute, deleted all downloaded images associated with the new records. If it succeeds, delete the files attached to the old records.
 * Close all cursors, update the last synced timestamp in the database with the timestamp provided by the remote sync object.
