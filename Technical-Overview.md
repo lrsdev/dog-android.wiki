@@ -24,10 +24,10 @@ On submit, the application will check it's geolocation, if it cannot obtain this
 The application provides a synchronisation adapter with a stub authenticator so we can make use of Android's synchronisation framework. The sync adapter accesses the applications database via a content provider, and communicates with the remote RESTful API using the retrofit api client. On the applications first run, it will setup automatic synchronisation which can be turned on and off in androids accounts section under settings. On each sync, reports are synchronised to server first then a sync request is sent to the remote API with the timestamp of the last synchronisation, the remote server returns a json object with all changes since the supplied timestamp.
 
 Report Sync Logic:
-1 Get cursor from database, if reports present, continue.
-2 Iterate cursor
-3 Create an api request with report details, send
-4 If request object returns code 201, delete report from local database and remove image.
+1. Get cursor from database, if reports present, continue.
+2. Iterate cursor
+3. Create an api request with report details, send
+4. If request object returns code 201, delete report from local database and remove image.
 
 Location/Animal Sync Logic:
 -Get ArrayLists of updated records and deleted records from sync object.
